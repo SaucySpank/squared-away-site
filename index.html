@@ -67,6 +67,8 @@ h1{margin-top:16px;font-size:14.6vw;font-size:min(16.2cqi,120px);line-height:.88
 .what{margin-top:20px;text-wrap:balance;font-size:clamp(22px,2.3vw,31px);font-weight:750;line-height:1.12}
 .from{margin-top:8px;font-size:18px;font-weight:500}
 .from+.from{margin-top:2px}
+.or{margin-top:16px;font-size:18px;font-weight:500}
+.or a{font-weight:800}
 
 .fan{--p:42;--d:.43;position:relative;width:min(100%,500px);aspect-ratio:1;margin:0 auto -1.2%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .fan::before{content:"";position:absolute;inset:1.4%;border-radius:7.5%;background:var(--deep);translate:4.5% 0}
@@ -126,6 +128,14 @@ legend{padding:0;font-size:20px;font-weight:800;line-height:1.2}
 .steps h3{margin-top:18px;font-size:25px;font-weight:850;line-height:1.1}
 .steps p{margin-top:8px;color:#d5e5ec}
 
+/* booking */
+#booking .wrap{display:grid;gap:30px}
+.tell p+p{margin-top:14px}
+.tell a{font-weight:750}
+.form{scroll-margin-top:16px;overflow:hidden;border-radius:22px;background:var(--sky)}
+.form iframe{display:block;width:100%;height:2620px;border:0}
+.form.sent iframe{height:460px}
+
 /* questions */
 .qa{display:grid;gap:34px 44px;margin-top:38px}
 .qa h3{padding-top:14px;border-top:3px solid var(--ink);font-size:21px;font-weight:850;line-height:1.2}
@@ -146,6 +156,7 @@ footer .vet{color:#fff;font-size:18px}
 @media(max-width:679px){
  nav{width:100%;justify-content:space-between;gap:0 10px}
  nav a{font-size:15px}
+ nav .wide{display:none}
  .brand{font-size:21px}
  .hero .wrap{gap:30px}
  .book .btn{width:100%}
@@ -163,6 +174,7 @@ footer .vet{color:#fff;font-size:18px}
  .best{min-height:3.9em;margin-top:14px}
  .pair .best{min-height:2.6em}
 }
+@media(min-width:860px){#booking .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,5vw,72px)}.tell{position:sticky;top:32px;align-self:start}.form iframe{height:2480px}}
 @media(min-width:860px){.pick{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(36px,5vw,72px)}}
 @media(min-width:1040px){
  .lists{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
@@ -178,7 +190,7 @@ footer .vet{color:#fff;font-size:18px}
 <header class="sky" id="top">
  <div class="wrap bar">
   <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10202b"/><path d="M37.6 34.1Q45.1 40.1 42.4 55.3A25.5 25.5 0 0 1 19.2 54.1Q31.4 48.5 34.2 37.6ZM29.9 37.6Q23.9 45.1 8.7 42.4A25.5 25.5 0 0 1 9.9 19.2Q15.5 31.4 26.4 34.2ZM26.4 29.9Q18.9 23.9 21.6 8.7A25.5 25.5 0 0 1 44.8 9.9Q32.6 15.5 29.8 26.4ZM34.1 26.4Q40.1 18.9 55.3 21.6A25.5 25.5 0 0 1 54.1 44.8Q48.5 32.6 37.6 29.8Z" fill="#fff"/><circle cx="32" cy="32" r="8.500" fill="#5bd0f2" stroke="#10202b" stroke-width="3"/></svg><span><b>Squared Away</b> PC Cleaning</span></a>
-  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#which">Which one?</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#which">Which one?</a><a href="#how">How it works</a><a href="#questions" class="wide">Questions</a><a href="#booking">Book</a></nav>
  </div>
 </header>
 
@@ -192,6 +204,7 @@ footer .vet{color:#fff;font-size:18px}
    <p class="from"><b>All consoles:</b> PS5, PS4, Xbox, Switch and older.</p>
    <p class="from">PCs from <b data-from="pc-dust">$40</b>, consoles from <b data-from="console-basic">$60</b>. You know the price before I start.</p>
    <p class="book"><a class="btn" id="book" href="sms:+15619068617?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20get%20my%20PC%20or%20console%20cleaned.%20Here%E2%80%99s%20a%20photo%3A">Text a photo to book</a><a class="num" href="sms:+15619068617?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20get%20my%20PC%20or%20console%20cleaned.%20Here%E2%80%99s%20a%20photo%3A">(561) 906-8617</a></p>
+   <p class="or">Rather fill in a form? <a href="#booking">Book online</a></p>
   </div>
   <div class="fan" id="fan">
    <svg viewBox="0 0 600 600" role="img" aria-label="A computer fan, half clean and half clogged with dust"><rect x="8" y="8" width="584" height="584" rx="44" fill="#10202b"/><circle cx="300" cy="300" r="262" fill="#1b3443"/><g fill="#5bd0f2"><circle cx="52" cy="52" r="17"/><circle cx="548" cy="52" r="17"/><circle cx="52" cy="548" r="17"/><circle cx="548" cy="548" r="17"/></g><g class="blades"><path d="M369 314Q441 351 475 478A250 250 0 0 1 350 545Q385 436 353 346ZM332 362Q348 442 270 548A250 250 0 0 1 140 492Q246 451 297 370ZM271 364Q219 426 87 431A250 250 0 0 1 50 294Q149 352 243 341ZM232 317Q151 315 65 216A250 250 0 0 1 149 101Q165 214 233 281ZM244 258Q195 193 219 63A250 250 0 0 1 361 58Q283 141 273 236ZM298 230Q319 151 435 89A250 250 0 0 1 528 197Q414 187 333 238ZM354 255Q428 222 549 274A250 250 0 0 1 523 414Q459 319 369 288Z" fill="#fff" stroke="#10202b" stroke-width="5" stroke-linejoin="round"/><path d="M361 335Q412 411 402 528A250 250 0 0 1 350 545Q385 436 353 346ZM311 369Q283 457 185 522A250 250 0 0 1 140 492Q246 451 297 370ZM253 352Q166 384 55 349A250 250 0 0 1 50 294Q149 352 243 341ZM230 295Q151 248 109 139A250 250 0 0 1 149 101Q165 214 233 281ZM260 242Q247 151 307 50A250 250 0 0 1 361 58Q283 141 273 236ZM320 233Q384 166 500 150A250 250 0 0 1 528 197Q414 187 333 238ZM365 274Q457 282 542 363A250 250 0 0 1 523 414Q459 319 369 288Z" fill="#cdeaf5"/><circle cx="300" cy="300" r="74" fill="#5bd0f2" stroke="#10202b" stroke-width="5"/><path transform="translate(300 302) scale(3.7) translate(-12 -12)" d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3 1.4 9.3l7.5-.8z" fill="#10202b"/></g></svg>
@@ -286,6 +299,18 @@ footer .vet{color:#fff;font-size:18px}
  </div>
 </section>
 
+<section id="booking" class="pale">
+ <div class="wrap">
+  <div class="tell">
+   <h2>Book online</h2>
+   <p class="lead">Tell me what you have and pick a day. I’ll text you to set the time, so it isn’t booked until you hear from me.</p>
+   <p>Rather send a photo? Text <a href="sms:+15619068617?&amp;body=Hi%21%20I%E2%80%99d%20like%20to%20get%20my%20PC%20or%20console%20cleaned.%20Here%E2%80%99s%20a%20photo%3A">(561) 906-8617</a>.</p>
+   <p>Form not showing? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqXRH_b7Yl6QXGdS0XeNAD0eaPknqHqFyKSLvEzYiSDdTyKA/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </div>
+  <div class="form" id="form"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdqXRH_b7Yl6QXGdS0XeNAD0eaPknqHqFyKSLvEzYiSDdTyKA/viewform?embedded=true" title="Booking form" loading="lazy"></iframe></div>
+ </div>
+</section>
+
 <section id="questions">
  <div class="wrap">
   <h2>Good to know</h2>
@@ -377,6 +402,13 @@ const answer=()=>{
 $('ask').addEventListener('change',answer);
 $('ask').addEventListener('submit',e=>e.preventDefault());
 answer();
+
+// The booking form loads a second page once it's sent: bring that thank-you into view.
+let loads=0;
+$('form').firstElementChild.addEventListener('load',()=>{
+ if(++loads<2)return;
+ $('form').classList.add('sent');$('form').scrollIntoView();
+});
 
 $('copy').addEventListener('click',async()=>{
  const b=$('copy');
