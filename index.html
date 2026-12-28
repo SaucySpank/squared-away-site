@@ -227,8 +227,8 @@ footer .vet{color:#fff;font-size:18px}
      <ul><li>Case wiped down</li><li>Dust filters washed</li><li>Fans and vents blown out</li><li>No major parts come out</li></ul></article>
     <article id="pc-deep"><h4>Deep clean</h4><p class="price">$75</p><p class="best">Best if the fan is loud or it has never been cleaned</p>
      <ul><li>Everything in the dust-out</li><li>Graphics card, memory and case fans come out</li><li>Blades, heatsinks and slots cleaned by hand</li></ul></article>
-    <article id="pc-full"><h4>Full teardown</h4><p class="price">$120</p><p class="best">Best if it runs hot or shuts itself off</p>
-     <ul><li>Taken apart completely and cleaned</li><li>New thermal paste on the CPU and graphics card</li><li>Cables tidied</li><li>Temperature stress test after</li></ul></article>
+    <article id="pc-full"><h4>Full teardown</h4><p class="price">$100</p><p class="best">Best if it runs hot or shuts itself off</p>
+     <ul><li>Taken apart completely and cleaned</li><li>New thermal paste on the CPU</li><li>Cables tidied</li><li>Temperature stress test after</li></ul></article>
    </div></div>
    <div><h3>All consoles</h3><div class="items pair" style="--n:2">
     <article id="console-basic"><h4>Basic clean</h4><p class="price">$60</p><p class="best">Best for a newer console or regular upkeep</p>
@@ -380,7 +380,7 @@ const choose=()=>{
   if(bad||never)return['console-deep',name+' deep clean',(on('loud')?'The fan has to come out to get the dust off its blades.':bad?'Dust inside holds the heat in, so it needs to be opened up and cleaned by hand.':'If it has never been cleaned, the dust is past where a vacuum can reach.')+(on('off')?' If it still shuts off after that, it may need a repair shop, and I’ll tell you.':'')];
   return['console-basic',name+' basic clean','It’s running fine, so clearing the vents should keep it that way.'];
  }
- if(on('hot')||on('off'))return['pc-full','PC full teardown','Running hot often means the thermal paste has dried out too, so it gets fresh paste as well as a clean.'];
+ if(on('hot')||on('off'))return['pc-full','PC full teardown','Running hot often means the thermal paste has dried out too, so the CPU gets fresh paste as well as a clean.'];
  if(on('loud'))return['pc-deep','PC deep clean','A loud fan usually has dust caked on the blades, so the parts need to come out.'];
  if(never)return['pc-deep','PC deep clean','If it has never been cleaned, the dust is packed in where air alone won’t reach.'];
  if(on('pets')||on('smoke'))return['pc-deep','PC deep clean','Hair and smoke residue stick to the parts, so they need to be cleaned by hand.'];
